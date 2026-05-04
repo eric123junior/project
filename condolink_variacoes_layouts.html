@@ -1,0 +1,595 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CondoLink — Variações de Layout</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root{
+      --bg:#eef2f7;
+      --panel:#ffffffcc;
+      --text:#0f172a;
+      --muted:#64748b;
+      --line:rgba(255,255,255,.55);
+      --shadow:0 18px 42px rgba(15,23,42,.10);
+      --radius:30px;
+    }
+    body{
+      margin:0;
+      font-family: Inter, Arial, sans-serif;
+      background: linear-gradient(180deg,#eef2f7,#dfe7f1);
+      color:var(--text);
+    }
+    .wrap{
+      max-width:1400px;
+      margin:0 auto;
+      padding:28px;
+    }
+    .hero,.panel{
+      background:var(--panel);
+      border:1px solid var(--line);
+      backdrop-filter: blur(14px);
+      border-radius:36px;
+      box-shadow:var(--shadow);
+    }
+    .hero{ padding:30px; margin-bottom:22px; }
+    .hero h1{
+      margin:0 0 10px;
+      font-size:42px;
+      line-height:1.05;
+    }
+    .hero p{
+      margin:0;
+      max-width:900px;
+      font-size:18px;
+      line-height:1.75;
+      color:#475569;
+    }
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:18px;
+    }
+    .chip{
+      padding:10px 14px;
+      border-radius:16px;
+      background:#fff;
+      box-shadow:0 6px 18px rgba(15,23,42,.06);
+      color:#334155;
+      font-size:14px;
+      font-weight:600;
+    }
+    .variants{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap:18px;
+      margin-bottom:22px;
+    }
+    .panel{ padding:20px; }
+    .variant-name{
+      font-size:20px;
+      font-weight:800;
+      margin:0 0 6px;
+    }
+    .variant-desc{
+      font-size:14px;
+      line-height:1.65;
+      color:#475569;
+      margin:0 0 16px;
+      min-height:70px;
+    }
+    .swatches{
+      display:flex;
+      gap:10px;
+      margin-top:14px;
+    }
+    .swatch{
+      width:34px; height:34px; border-radius:12px;
+      border:1px solid rgba(15,23,42,.08);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.65);
+    }
+    .section-title{
+      font-size:28px;
+      margin:0 0 8px;
+    }
+    .section-sub{
+      margin:0 0 18px;
+      color:#64748b;
+      font-size:16px;
+      line-height:1.7;
+    }
+    .role-block{ margin-bottom:28px; }
+    .phones{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(280px, 1fr));
+      gap:18px;
+    }
+    .phone-shell{
+      padding:10px;
+      border-radius:40px;
+      border:1px solid rgba(255,255,255,.5);
+      background:rgba(255,255,255,.72);
+      box-shadow:0 20px 45px rgba(15,23,42,.12);
+    }
+    .phone{
+      min-height:670px;
+      border-radius:34px;
+      overflow:hidden;
+      position:relative;
+    }
+    .notch{
+      width:84px;height:8px;border-radius:999px;
+      background:#0f172a;opacity:.85;margin:12px auto 8px;
+    }
+    .screen{ padding:16px; }
+    .eyebrow{
+      margin:0 0 6px;
+      font-size:10px;
+      letter-spacing:.24em;
+      text-transform:uppercase;
+      color:#94a3b8;
+    }
+    .title{
+      margin:0;
+      font-size:25px;
+      font-weight:800;
+    }
+    .subtitle{
+      margin:4px 0 14px;
+      font-size:13px;
+      color:#64748b;
+    }
+    .card{
+      background:rgba(255,255,255,.88);
+      border-radius:26px;
+      padding:14px;
+      margin-bottom:12px;
+      box-shadow:0 8px 22px rgba(15,23,42,.06);
+    }
+    .dark-card{
+      background:linear-gradient(145deg,#0f172a,#1e293b,#475569);
+      color:white;
+    }
+    .dark-card .muted,.dark-card .eyebrow{ color:rgba(255,255,255,.68); }
+    .mini{ font-size:12px; color:#64748b; line-height:1.55; }
+    .row{
+      display:flex; align-items:center; justify-content:space-between; gap:8px;
+    }
+    .pill{
+      padding:6px 10px; border-radius:999px; background:#fff;
+      box-shadow:0 4px 14px rgba(15,23,42,.06);
+      font-size:12px; font-weight:700; color:#334155;
+    }
+    .grid3{ display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; }
+    .grid2{ display:grid; grid-template-columns: repeat(2, 1fr); gap:10px; }
+    .box{
+      padding:12px; border-radius:18px; background:#f1f5f9;
+      min-height:72px;
+    }
+    .box strong{ display:block; font-size:18px; margin-top:6px; }
+    .item{
+      background:#f8fafc;
+      border-radius:18px;
+      padding:12px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:8px;
+      margin-top:10px;
+    }
+    .nav{
+      display:grid; grid-template-columns: repeat(4,1fr); gap:8px;
+      background:rgba(255,255,255,.86);
+      padding:8px; border-radius:22px; margin-top:10px;
+      box-shadow:0 8px 22px rgba(15,23,42,.06);
+    }
+    .nav div{
+      padding:9px 8px; border-radius:14px; text-align:center; font-size:12px; font-weight:700; color:#64748b;
+    }
+    .nav .active{ background:#0f172a; color:white; }
+    .caption{
+      text-align:center; font-size:14px; color:#475569; font-weight:700; margin-top:10px;
+    }
+
+    /* Variant skins */
+    .v1{ background: radial-gradient(circle at top left, rgba(255,255,255,.98), rgba(242,245,251,.95), rgba(233,238,247,.98)); }
+    .v2{ background: linear-gradient(180deg,#0b1220,#111827,#1f2937); color:white; }
+    .v2 .eyebrow,.v2 .subtitle,.v2 .mini{ color:rgba(255,255,255,.68); }
+    .v2 .card{ background:rgba(255,255,255,.08); box-shadow:none; border:1px solid rgba(255,255,255,.08); }
+    .v2 .box,.v2 .item{ background:rgba(255,255,255,.06); color:white; }
+    .v2 .pill{ background:rgba(255,255,255,.12); color:white; box-shadow:none; }
+    .v2 .nav{ background:rgba(255,255,255,.08); box-shadow:none; }
+    .v2 .nav div{ color:rgba(255,255,255,.72); }
+    .v2 .nav .active{ background:white; color:#0f172a; }
+
+    .v3{ background: linear-gradient(180deg,#faf7f2,#f1ece4); }
+    .v3 .card{ background:#fffaf4; border:1px solid rgba(15,23,42,.05); }
+    .v3 .box,.v3 .item{ background:#f5efe6; }
+    .v3 .pill{ background:#fffaf4; }
+    .accent-gold{ background:linear-gradient(145deg,#6b4d1f,#b7862c,#e9c46a); color:#fff; }
+
+    .spacer{ height:8px; }
+    @media (max-width: 1100px){
+      .variants,.phones{ grid-template-columns:1fr; }
+      .hero h1{ font-size:34px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>CondoLink — variações dos melhores layouts + visão por perfil</h1>
+      <p>
+        Montei três direções visuais fortes para o app e incluí as visões principais de
+        <strong>morador</strong>, <strong>portaria</strong>, <strong>síndico</strong> e
+        <strong>prestador de serviços</strong>. Assim você consegue comparar estilo, percepção de valor
+        e usabilidade antes de escolher a linha final.
+      </p>
+      <div class="chips">
+        <div class="chip">V1 — Glass Premium</div>
+        <div class="chip">V2 — Dark Executive</div>
+        <div class="chip">V3 — Warm Human</div>
+        <div class="chip">Morador</div>
+        <div class="chip">Portaria</div>
+        <div class="chip">Síndico</div>
+        <div class="chip">Prestador</div>
+      </div>
+    </section>
+
+    <section class="variants">
+      <div class="panel">
+        <h3 class="variant-name">V1 — Glass Premium</h3>
+        <p class="variant-desc">A mais forte para vender como produto moderno. Leve, sofisticada, segura e com sensação de tecnologia premium.</p>
+        <div class="swatches">
+          <div class="swatch" style="background:#eef2f7"></div>
+          <div class="swatch" style="background:#ffffff"></div>
+          <div class="swatch" style="background:#0f172a"></div>
+          <div class="swatch" style="background:#94a3b8"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3 class="variant-name">V2 — Dark Executive</h3>
+        <p class="variant-desc">Mais corporativa e robusta. Excelente para transmitir controle, segurança, monitoramento e gestão profissional da operação.</p>
+        <div class="swatches">
+          <div class="swatch" style="background:#0b1220"></div>
+          <div class="swatch" style="background:#111827"></div>
+          <div class="swatch" style="background:#374151"></div>
+          <div class="swatch" style="background:#ffffff"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3 class="variant-name">V3 — Warm Human</h3>
+        <p class="variant-desc">Mais acolhedora e próxima. Boa para condomínios que querem uma experiência amigável, social e comunitária sem parecer fria.</p>
+        <div class="swatches">
+          <div class="swatch" style="background:#faf7f2"></div>
+          <div class="swatch" style="background:#fffaf4"></div>
+          <div class="swatch" style="background:#b7862c"></div>
+          <div class="swatch" style="background:#6b4d1f"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel role-block">
+      <h2 class="section-title">Visão do morador</h2>
+      <p class="section-sub">Foco em clareza, rapidez e sensação de controle: encomendas, ocorrências, comunicados e serviços em poucos toques.</p>
+      <div class="phones">
+        <div>
+          <div class="phone-shell"><div class="phone v1"><div class="notch"></div><div class="screen">
+            <p class="eyebrow">CondoLink</p><h3 class="title">Olá, Rafael</h3><p class="subtitle">Torre A • Apto 804</p>
+            <div class="card"><div class="dark-card card" style="margin:0"><p class="eyebrow">Nova encomenda</p><div style="font-weight:800;font-size:16px;">Seu pacote chegou na portaria</div><div class="mini muted" style="margin-top:8px;">Código já disponível para retirada segura.</div></div>
+              <div class="grid3" style="margin-top:10px;">
+                <div class="box"><div class="mini">Ocorrências</div><strong>04</strong></div>
+                <div class="box"><div class="mini">Encomendas</div><strong>09</strong></div>
+                <div class="box"><div class="mini">Avisos</div><strong>12</strong></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="row"><strong>Prestação de contas</strong><span class="pill">Fev</span></div>
+              <div class="grid2" style="margin-top:10px;">
+                <div class="box"><div class="mini">Receitas</div><strong>R$ 84.920</strong></div>
+                <div class="box"><div class="mini">Despesas</div><strong>R$ 72.580</strong></div>
+              </div>
+            </div>
+            <div class="card">
+              <strong>Serviços recomendados</strong>
+              <div class="item"><span>Eletricista • 1,3 km</span><span class="pill">4.9</span></div>
+              <div class="item"><span>Faxina • 800 m</span><span class="pill">4.8</span></div>
+              <div class="item"><span>Marido de aluguel • 2,1 km</span><span class="pill">4.7</span></div>
+            </div>
+            <div class="nav"><div class="active">Início</div><div>Pacotes</div><div>Ocorrências</div><div>Perfil</div></div>
+          </div></div></div>
+          <div class="caption">V1 — melhor para lançamento comercial</div>
+        </div>
+
+        <div>
+          <div class="phone-shell"><div class="phone v2"><div class="notch" style="background:#fff;"></div><div class="screen">
+            <p class="eyebrow">CondoLink</p><h3 class="title">Painel do morador</h3><p class="subtitle">Controle total do condomínio</p>
+            <div class="card">
+              <div class="row"><strong>Resumo do dia</strong><span class="pill">Ao vivo</span></div>
+              <div class="grid3" style="margin-top:10px;">
+                <div class="box"><div class="mini">Pacotes</div><strong>03</strong></div>
+                <div class="box"><div class="mini">Chamados</div><strong>02</strong></div>
+                <div class="box"><div class="mini">Avisos</div><strong>01</strong></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="row"><strong>Retirada segura</strong><span class="pill">845 219</span></div>
+              <div class="mini" style="margin-top:10px;">Apresente o código na portaria para confirmar a entrega.</div>
+            </div>
+            <div class="card">
+              <strong>Histórico rápido</strong>
+              <div class="item"><span>Portão travando</span><span class="pill">Resolvida</span></div>
+              <div class="item"><span>Luz do corredor</span><span class="pill">Em andamento</span></div>
+              <div class="item"><span>Comunicado assembleia</span><span class="pill">Lido</span></div>
+            </div>
+            <div class="nav"><div class="active">Home</div><div>Pacotes</div><div>Suporte</div><div>Conta</div></div>
+          </div></div></div>
+          <div class="caption">V2 — mais executiva e tecnológica</div>
+        </div>
+
+        <div>
+          <div class="phone-shell"><div class="phone v3"><div class="notch"></div><div class="screen">
+            <p class="eyebrow">CondoLink</p><h3 class="title">Bem-vindo</h3><p class="subtitle">Vida condominial mais leve</p>
+            <div class="card accent-gold">
+              <p class="eyebrow" style="color:rgba(255,255,255,.74)">Destaque do dia</p>
+              <div style="font-size:17px;font-weight:800;">Uma encomenda aguarda retirada</div>
+              <div class="mini" style="color:rgba(255,255,255,.84);margin-top:8px;">Portaria registrou foto e horário de recebimento.</div>
+            </div>
+            <div class="card">
+              <strong>Seu condomínio</strong>
+              <div class="grid2" style="margin-top:10px;">
+                <div class="box"><div class="mini">Ocorrências abertas</div><strong>04</strong></div>
+                <div class="box"><div class="mini">Comunicados</div><strong>12</strong></div>
+              </div>
+            </div>
+            <div class="card">
+              <strong>Prestadores perto de você</strong>
+              <div class="item"><span>Pedreiro</span><span class="pill">1,0 km</span></div>
+              <div class="item"><span>Chaveiro</span><span class="pill">1,5 km</span></div>
+              <div class="item"><span>Encanador</span><span class="pill">2,0 km</span></div>
+            </div>
+            <div class="nav"><div class="active">Início</div><div>Ideias</div><div>Serviços</div><div>Perfil</div></div>
+          </div></div></div>
+          <div class="caption">V3 — mais acolhedora e social</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel role-block">
+      <h2 class="section-title">Visão da portaria</h2>
+      <p class="section-sub">A portaria precisa de telas rápidas, muito objetivas e com menos atrito possível: receber, fotografar, identificar e validar.</p>
+      <div class="phones">
+        <div>
+          <div class="phone-shell"><div class="phone v1"><div class="notch"></div><div class="screen">
+            <p class="eyebrow">Portaria</p><h3 class="title">Nova encomenda</h3><p class="subtitle">Cadastro em poucos toques</p>
+            <div class="card"><strong>Captura</strong>
+              <div class="box" style="margin-top:10px; min-height:160px;"><div class="mini">Foto da encomenda</div><strong style="font-size:16px;">Etiqueta detectada</strong><div class="mini" style="margin-top:8px;">Sugestão IA: Bloco A • 804</div></div>
+            </div>
+            <div class="card">
+              <div class="item"><span>Morador vinculado</span><span class="pill">Rafael 804</span></div>
+              <div class="item"><span>Motoboy</span><span class="pill">Carlos • Moto</span></div>
+              <div class="item"><span>Status</span><span class="pill">Pronto para notificar</span></div>
+            </div>
+            <div class="card dark-card">
+              <strong>Enviar notificação</strong>
+              <div class="mini muted" style="margin-top:8px;">Push automático para o morador com código de retirada.</div>
+            </div>
+            <div class="nav"><div>Fila</div><div class="active">Nova</div><div>Histórico</div><div>Perfil</div></div>
+          </div></div></div>
+          <div class="caption">V1 — ideal para operação real da portaria</div>
+        </div>
+
+        <div>
+          <div class="phone-shell"><div class="phone v2"><div class="notch" style="background:#fff;"></div><div class="screen">
+            <p class="eyebrow">Portaria</p><h3 class="title">Monitor de entregas</h3><p class="subtitle">Controle operacional contínuo</p>
+            <div class="card">
+              <div class="grid3">
+                <div class="box"><div class="mini">Hoje</div><strong>23</strong></div>
+                <div class="box"><div class="mini">Pendentes</div><strong>07</strong></div>
+                <div class="box"><div class="mini">Retiradas</div><strong>16</strong></div>
+              </div>
+            </div>
+            <div class="card">
+              <strong>Fila atual</strong>
+              <div class="item"><span>Bloco A • 804</span><span class="pill">Código gerado</span></div>
+              <div class="item"><span>Bloco B • 102</span><span class="pill">Sem identificação</span></div>
+              <div class="item"><span>Bloco C • 1203</span><span class="pill">Aguardando retirada</span></div>
+            </div>
+            <div class="card">
+              <strong>Validação</strong>
+              <div class="item"><span>Código informado</span><span class="pill">845 219</span></div>
+              <div class="item"><span>Conferência</span><span class="pill">Aprovada</span></div>
+            </div>
+            <div class="nav"><div class="active">Painel</div><div>Receber</div><div>Validar</div><div>Conta</div></div>
+          </div></div></div>
+          <div class="caption">V2 — monitoramento forte e profissional</div>
+        </div>
+
+        <div>
+          <div class="phone-shell"><div class="phone v3"><div class="notch"></div><div class="screen">
+            <p class="eyebrow">Portaria</p><h3 class="title">Entrega registrada</h3><p class="subtitle">Processo simples e humano</p>
+            <div class="card accent-gold">
+              <strong>Encomenda recebida</strong>
+              <div class="mini" style="color:rgba(255,255,255,.84);margin-top:8px;">Motoboy: Carlos • Loja Casa Tech • 09:14</div>
+            </div>
+            <div class="card">
+              <div class="item"><span>Morador</span><span class="pill">Apto 804</span></div>
+              <div class="item"><span>Bloco</span><span class="pill">Torre A</span></div>
+              <div class="item"><span>Notificação</span><span class="pill">Enviada</span></div>
+            </div>
+            <div class="card">
+              <strong>Ações rápidas</strong>
+              <div class="grid2" style="margin-top:10px;">
+                <div class="box"><div class="mini">Nova foto</div><strong>Capturar</strong></div>
+                <div class="box"><div class="mini">Validar retirada</div><strong>Código</strong></div>
+              </div>
+            </div>
+            <div class="nav"><div>Fila</div><div class="active">Entrega</div><div>Retirada</div><div>Perfil</div></div>
+          </div></div></div>
+          <div class="caption">V3 — gentil, clara e muito acessível</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel role-block">
+      <h2 class="section-title">Visão do síndico</h2>
+      <p class="section-sub">Aqui o foco é gestão: números, pendências, transparência, ocorrências e controle de usuários com sensação de autoridade e organização.</p>
+      <div class="phones">
+        <div>
+          <div class="phone-shell"><div class="phone v1"><div class="notch"></div><div class="screen">
+            <p class="eyebrow">Síndico</p><h3 class="title">Dashboard</h3><p class="subtitle">Operação do condomínio em tempo real</p>
+            <div class="card">
+              <div class="grid2">
+                <div class="box"><div class="mini">Ocorrências abertas</div><strong>18</strong></div>
+                <div class="box"><div class="mini">Encomendas hoje</div><strong>23</strong></div>
+                <div class="box"><div class="mini">Inadimplência</div><strong>7%</strong></div>
+                <div class="box"><div class="mini">Moradores ativos</div><strong>264</strong></div>
+              </div>
+            </div>
+            <div class="card">
+              <strong>Publicações</strong>
+              <div class="item"><span>Comunicado manutenção</span><span class="pill">Urgente</span></div>
+              <div class="item"><span>Prestação fevereiro</span><span class="pill">Publicada</span></div>
+            </div>
+            <div class="card dark-card">
+              <strong>Pendência crítica</strong>
+              <div class="mini muted" style="margin-top:8px;">3 ocorrências de segurança aguardam retorno da gestão.</div>
+            </div>
+            <div class="nav"><div class="active">Painel</div><div>Financeiro</div><div>Usuários</div><div>Ajustes</div></div>
+          </div></div></div>
+          <div class="caption">V1 — equilibrada e vendável para síndicos</div>
+        </div>
+
+        <div>
+          <div class="phone-shell"><div class="phone v2"><div class="notch" style="background:#fff;"></div><div class="screen">
+            <p class="eyebrow">Síndico</p><h3 class="title">Controle executivo</h3><p class="subtitle">Leitura rápida da operação</p>
+            <div class="card">
+              <div class="grid3">
+                <div class="box"><div class="mini">Moradores</div><strong>264</strong></div>
+                <div class="box"><div class="mini">Portaria</div><strong>12</strong></div>
+                <div class="box"><div class="mini">Prestadores</div><strong>48</strong></div>
+              </div>
+            </div>
+            <div class="card">
+              <strong>Alertas</strong>
+              <div class="item"><span>Ocorrências críticas</span><span class="pill">03</span></div>
+              <div class="item"><span>Encomendas antigas</span><span class="pill">05</span></div>
+              <div class="item"><span>Usuários pendentes</span><span class="pill">02</span></div>
+            </div>
+            <div class="card">
+              <strong>Financeiro</strong>
+              <div class="grid2" style="margin-top:10px;">
+                <div class="box"><div class="mini">Saldo</div><strong>R$ 92 mil</strong></div>
+                <div class="box"><div class="mini">Despesas</div><strong>R$ 72 mil</strong></div>
+              </div>
+            </div>
+            <div class="nav"><div class="active">Resumo</div><div>Alertas</div><div>Contas</div><div>Conta</div></div>
+          </div></div></div>
+          <div class="caption">V2 — melhor para autoridade e controle</div>
+        </div>
+
+        <div>
+          <div class="phone-shell"><div class="phone v3"><div class="notch"></div><div class="screen">
+            <p class="eyebrow">Síndico</p><h3 class="title">Gestão próxima</h3><p class="subtitle">Condomínio saudável e transparente</p>
+            <div class="card accent-gold">
+              <strong>Resumo do mês</strong>
+              <div class="mini" style="color:rgba(255,255,255,.84);margin-top:8px;">Condomínio estável, 87% dos chamados dentro do prazo.</div>
+            </div>
+            <div class="card">
+              <div class="item"><span>Comunicados publicados</span><span class="pill">08</span></div>
+              <div class="item"><span>Ocorrências resolvidas</span><span class="pill">31</span></div>
+              <div class="item"><span>Prestação atual</span><span class="pill">Fev</span></div>
+            </div>
+            <div class="card">
+              <strong>Cadastro e equipe</strong>
+              <div class="grid2" style="margin-top:10px;">
+                <div class="box"><div class="mini">Portaria</div><strong>Gerenciar</strong></div>
+                <div class="box"><div class="mini">Moradores</div><strong>Cadastrar</strong></div>
+              </div>
+            </div>
+            <div class="nav"><div class="active">Home</div><div>Equipe</div><div>Financeiro</div><div>Perfil</div></div>
+          </div></div></div>
+          <div class="caption">V3 — mais humana e comunitária</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel role-block">
+      <h2 class="section-title">Visão do prestador de serviços</h2>
+      <p class="section-sub">O prestador precisa de uma área simples para perfil, reputação, serviços, distância, disponibilidade e contato rápido com moradores.</p>
+      <div class="phones">
+        <div>
+          <div class="phone-shell"><div class="phone v1"><div class="notch"></div><div class="screen">
+            <p class="eyebrow">Prestador</p><h3 class="title">Meu perfil</h3><p class="subtitle">Mais confiança para o morador contratar</p>
+            <div class="card"><div class="row"><strong>João Eletricista</strong><span class="pill">4.9 ★</span></div><div class="mini" style="margin-top:8px;">Atende em até 5 km • 87 avaliações • Verificado</div></div>
+            <div class="card">
+              <div class="item"><span>Serviço principal</span><span class="pill">Elétrica</span></div>
+              <div class="item"><span>Distância média</span><span class="pill">1,3 km</span></div>
+              <div class="item"><span>Disponibilidade</span><span class="pill">Hoje</span></div>
+            </div>
+            <div class="card">
+              <strong>Solicitações recentes</strong>
+              <div class="item"><span>Troca de disjuntor</span><span class="pill">Novo</span></div>
+              <div class="item"><span>Orçamento varanda</span><span class="pill">Respondido</span></div>
+            </div>
+            <div class="nav"><div class="active">Perfil</div><div>Pedidos</div><div>Avaliações</div><div>Conta</div></div>
+          </div></div></div>
+          <div class="caption">V1 — melhor para marketplace premium</div>
+        </div>
+
+        <div>
+          <div class="phone-shell"><div class="phone v2"><div class="notch" style="background:#fff;"></div><div class="screen">
+            <p class="eyebrow">Prestador</p><h3 class="title">Painel profissional</h3><p class="subtitle">Mais controle comercial</p>
+            <div class="card">
+              <div class="grid3">
+                <div class="box"><div class="mini">Pedidos</div><strong>12</strong></div>
+                <div class="box"><div class="mini">Nota</div><strong>4.8</strong></div>
+                <div class="box"><div class="mini">Raio</div><strong>5 km</strong></div>
+              </div>
+            </div>
+            <div class="card">
+              <strong>Atividade</strong>
+              <div class="item"><span>Manutenção chuveiro</span><span class="pill">Hoje</span></div>
+              <div class="item"><span>Instalação tomada</span><span class="pill">Amanhã</span></div>
+              <div class="item"><span>Orçamento painel</span><span class="pill">Pendente</span></div>
+            </div>
+            <div class="card">
+              <strong>Reputação</strong>
+              <div class="item"><span>Recomendado por moradores</span><span class="pill">87%</span></div>
+            </div>
+            <div class="nav"><div class="active">Painel</div><div>Agenda</div><div>Ranking</div><div>Conta</div></div>
+          </div></div></div>
+          <div class="caption">V2 — ideal para prestador profissionalizado</div>
+        </div>
+
+        <div>
+          <div class="phone-shell"><div class="phone v3"><div class="notch"></div><div class="screen">
+            <p class="eyebrow">Prestador</p><h3 class="title">Conexão local</h3><p class="subtitle">Mais próxima do morador</p>
+            <div class="card accent-gold">
+              <strong>Você está em destaque</strong>
+              <div class="mini" style="color:rgba(255,255,255,.84);margin-top:8px;">Bem avaliado no seu raio de atendimento.</div>
+            </div>
+            <div class="card">
+              <div class="item"><span>Serviços ativos</span><span class="pill">03</span></div>
+              <div class="item"><span>Comentários recentes</span><span class="pill">12</span></div>
+              <div class="item"><span>Distância média</span><span class="pill">1,8 km</span></div>
+            </div>
+            <div class="card">
+              <strong>Contato rápido</strong>
+              <div class="grid2" style="margin-top:10px;">
+                <div class="box"><div class="mini">Chat</div><strong>Abrir</strong></div>
+                <div class="box"><div class="mini">Orçamento</div><strong>Enviar</strong></div>
+              </div>
+            </div>
+            <div class="nav"><div class="active">Perfil</div><div>Mensagens</div><div>Serviços</div><div>Conta</div></div>
+          </div></div></div>
+          <div class="caption">V3 — melhor para comunidade e proximidade</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
